@@ -12,13 +12,21 @@ groups:
       Counts spans dropped by spam filters.
     note: |
       Emitted by the filter processor (`dash0filter`) in Dash0's own ingestion pipeline.
-      SignalControl Edge collectors run the same filter processor and can emit this metric too.
+      SignalControl Edge collectors run the same filter processor and emit this metric too when their spam filter is enabled.
       Each data point carries the `dash0.spam_filter.id` attribute identifying which filter matched.
     instrument: counter
     unit: "{span}"
     attributes:
       - ref: dash0.spam_filter.id
         requirement_level: required
+      - ref: dash0.signal_control.environment
+        requirement_level:
+          conditionally_required: >
+            When the filter processor runs with `signal_control_modes` on, as it does in Dash0's ingestion pipeline and in SignalControl Edge collectors.
+      - ref: dash0.signal_control.mode
+        requirement_level:
+          conditionally_required: >
+            When the filter processor runs with `signal_control_modes` on in its ingress (`pre-filter`) or egress (`post-filter`) role.
 
   # ──────────────────────────────────────────────
   # dash0.spam_filters.logs
@@ -31,13 +39,21 @@ groups:
       Counts log records dropped by spam filters.
     note: |
       Emitted by the filter processor (`dash0filter`) in Dash0's own ingestion pipeline.
-      SignalControl Edge collectors run the same filter processor and can emit this metric too.
+      SignalControl Edge collectors run the same filter processor and emit this metric too when their spam filter is enabled.
       Each data point carries the `dash0.spam_filter.id` attribute identifying which filter matched.
     instrument: counter
     unit: "{log}"
     attributes:
       - ref: dash0.spam_filter.id
         requirement_level: required
+      - ref: dash0.signal_control.environment
+        requirement_level:
+          conditionally_required: >
+            When the filter processor runs with `signal_control_modes` on, as it does in Dash0's ingestion pipeline and in SignalControl Edge collectors.
+      - ref: dash0.signal_control.mode
+        requirement_level:
+          conditionally_required: >
+            When the filter processor runs with `signal_control_modes` on in its ingress (`pre-filter`) or egress (`post-filter`) role.
 
   # ──────────────────────────────────────────────
   # dash0.spam_filters.web_events
@@ -51,7 +67,7 @@ groups:
     note: |
       Emitted by the web filter processor (`dash0webfilter`) in Dash0's own ingestion pipeline for web events.
       SignalControl Edge collectors do not include the web filter processor, so they never emit this metric.
-      Each data point carries the `dash0.spam_filter.id` attribute identifying which filter matched.
+      Each data point carries the `dash0.spam_filter.id` attribute identifying which filter matched, and no Signal Control attributes.
     instrument: counter
     unit: "{web_event}"
     attributes:
@@ -69,13 +85,21 @@ groups:
       Counts metric data points dropped by spam filters.
     note: |
       Emitted by the filter processor (`dash0filter`) in Dash0's own ingestion pipeline.
-      SignalControl Edge collectors run the same filter processor and can emit this metric too.
+      SignalControl Edge collectors run the same filter processor and emit this metric too when their spam filter is enabled.
       Each data point carries the `dash0.spam_filter.id` attribute identifying which filter matched.
     instrument: counter
     unit: "{metric_data_point}"
     attributes:
       - ref: dash0.spam_filter.id
         requirement_level: required
+      - ref: dash0.signal_control.environment
+        requirement_level:
+          conditionally_required: >
+            When the filter processor runs with `signal_control_modes` on, as it does in Dash0's ingestion pipeline and in SignalControl Edge collectors.
+      - ref: dash0.signal_control.mode
+        requirement_level:
+          conditionally_required: >
+            When the filter processor runs with `signal_control_modes` on in its ingress (`pre-filter`) or egress (`post-filter`) role.
 
   # ──────────────────────────────────────────────
   # dash0.spam_filters.profile_samples
@@ -88,10 +112,15 @@ groups:
       Counts profile samples dropped by spam filters.
     note: |
       Emitted by the filter processor (`dash0filter`) in Dash0's own ingestion pipeline.
-      SignalControl Edge collectors run the same filter processor and can emit this metric too.
+      Dash0 filters profiles in a single step, so data points carry no `dash0.signal_control.mode`.
+      SignalControl Edge collectors have no profiles pipeline, so they never emit this metric.
       Each data point carries the `dash0.spam_filter.id` attribute identifying which filter matched.
     instrument: counter
     unit: "{sample}"
     attributes:
       - ref: dash0.spam_filter.id
         requirement_level: required
+      - ref: dash0.signal_control.environment
+        requirement_level:
+          conditionally_required: >
+            When the filter processor runs with `signal_control_modes` on, as it does in Dash0's ingestion pipeline.

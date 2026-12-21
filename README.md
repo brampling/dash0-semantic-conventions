@@ -20,6 +20,7 @@ This is a temporary location; the content will be merged into the [Dash0 Docs](h
 - **Log** — Log enrichment: `dash0.log.message`, `dash0.log.pattern`, `dash0.log.ai.attributes_inferred`, `dash0.log.ai.message_inferred`, `dash0.log.ai.severity_inferred`.
 - **Span Event** — Span event conversion: `dash0.span_event.converted`.
 - **Spam Filter** — Spam filter attribution: `dash0.spam_filter.id`.
+- **Signal Control** (`dash0.signal_control.*`) record where and at which filter step Signal Control counted a measurement: `dash0.signal_control.environment`, `dash0.signal_control.mode`.
 - **OTLP Field Mappings** — Dash0-specific mappings of OTLP protocol fields to queryable attributes: `otel.trace.id`, `otel.span.id`, `otel.parent.id`, `otel.span.name`, `otel.span.kind`, `otel.span.status.code`, `otel.span.status.message`, `otel.span.event.name`, `otel.log.body`, `otel.log.severity.number`, `otel.log.severity.range`, `otel.log.severity.text`, `otel.metric.name`, `otel.metric.type`, `otel.metric.unit`, `otel.metric.overflow`.
 
 ### Events

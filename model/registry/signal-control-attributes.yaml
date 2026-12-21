@@ -1,0 +1,39 @@
+# SPDX-FileCopyrightText: Copyright 2026 Dash0 Inc.
+
+groups:
+  - id: registry.dash0.signal_control
+    type: attribute_group
+    display_name: Dash0 Signal Control Attributes
+    brief: Attributes describing where and at which filter step Signal Control counted a measurement.
+    attributes:
+      - id: dash0.signal_control.environment
+        type: string
+        stability: development
+        brief: >
+          Where the component that counted the measurement ran.
+        note: |
+          `saas` means Dash0's own ingestion pipeline.
+          `edge` means a collector the customer runs, such as a SignalControl Edge collector.
+        examples: ["saas", "edge"]
+
+      - id: dash0.signal_control.mode
+        type:
+          members:
+            - id: pre_filter
+              value: 'pre-filter'
+              brief: >
+                Counted by the filter step that runs first on the signal's path, before signal-to-metrics.
+                In Dash0's ingestion pipeline this is the receiver, before enrichment.
+              stability: development
+            - id: post_filter
+              value: 'post-filter'
+              brief: >
+                Counted by the filter step that runs last on the signal's path.
+                In Dash0's ingestion pipeline this is the enrichment step.
+              stability: development
+        stability: development
+        brief: >
+          Which of the two filter steps counted the measurement.
+        note: |
+          Set only when the filter processor runs with `signal_control_modes` on, in its ingress (`pre-filter`) or egress (`post-filter`) role.
+          A filter that runs as a single step sets no mode.
